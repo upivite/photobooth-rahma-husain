@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Photo Booth - The Wedding of Rahma & Husain</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f6f4ef;
+      color: #2f2a28;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      padding: 16px;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 14px;
+    }
+    header p {
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #a5565c;
+      font-weight: 600;
+    }
+    header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      color: #2f2a28;
+      margin: 2px 0;
+    }
+    header span {
+      font-size: 12px;
+      color: #6b635f;
+    }
+    .camera-box {
+      position: relative;
+      width: 100%;
+      max-width: 380px;
+      aspect-ratio: 4/3;
+      background: #1a1a1a;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+    }
+    video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scaleX(-1);
+    }
+    #countdown {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 76px;
+      font-weight: 600;
+      color: #fff;
+      text-shadow: 0 4px 20px rgba(0,0,0,0.5);
+      pointer-events: none;
+    }
+    .controls {
+      width: 100%;
+      max-width: 380px;
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    button, select {
+      font-family: 'Poppins', sans-serif;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    select {
+      background: #fff;
+      color: #2f2a28;
+      border: 1px solid #ddd6ce;
+      flex: 1;
+    }
+    .btn-primary {
+      background: #a5565c;
+      color: #fff;
+      width: 100%;
+      padding: 13px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .btn-primary:disabled { opacity: 0.6; }
+    .btn-secondary {
+      background: #c4d599;
+      color: #2c351a;
+      flex: 1;
+      font-weight: 600;
+    }
+    .btn-outline {
+      background: #fff;
+      color: #2f2a28;
+      border: 1px solid #d5cec6;
+    }
+    .swatch {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 1px #bbb;
+      padding: 0;
+    }
+    .swatch.active { box-shadow: 0 0 0 2.5px #a5565c; }
+    #result-area {
+      margin-top: 20px;
+      width: 100%;
+      max-width: 380px;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    canvas {
+      width: 100%;
+      max-width: 280px;
+      border-radius: 10px;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.15);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <p>The Wedding of</p>
+    <h1>Rahma & Husain</h1>
+    <span>26 Desember 2026</span>
+  </header>
+
+  <div class="camera-box">
+    <video id="video" autoplay playsinline muted></video>
+    <div id="countdown"></div>
+  </div>
+
+  <div class="controls">
+    <div class="row">
+      <select id="layout">
+        <option value="strip">Strip 4-Cut</option>
+        <option value="grid">Grid 2x2</option>
+      </select>
+      <select id="filter">
+        <option value="none">Natural</option>
+        <option value="sepia(0.25) contrast(1.05) brightness(1.03)">Warm Romantic</option>
+        <option value="grayscale(1) contrast(1.1)">B&W Classic</option>
+        <option value="brightness(1.08) contrast(0.95) saturate(1.1)">Soft Dreamy</option>
+      </select>
+      <button class="btn-outline" id="switchBtn">Balik Kamera</button>
+    </div>
+
+    <div class="row" aria-label="Pilih Warna Frame">
+      <button class="swatch active" style="background:#c4d599" data-color="#c4d599" data-text="#2c351a" title="Sage"></button>
+      <button class="swatch" style="background:#a5565c" data-color="#a5565c" data-text="#ffffff" title="Maroon"></button>
+      <button class="swatch" style="background:#f6f1e7" data-color="#f6f1e7" data-text="#3a332d" title="Ivory"></button>
+      <button class="swatch" style="background:#ffffff" data-color="#ffffff" data-text="#2f2a28" title="White"></button>
+      <button class="swatch" style="background:#232120" data-color="#232120" data-text="#ffffff" title="Black"></button>
+    </div>
+
+    <button class="btn-primary" id="startBtn">Mulai Foto (4 Pose)</button>
+  </div>
+
+  <div id="result-area">
+    <canvas id="canvas"></canvas>
+    <div class="row" style="width:100%">
+      <button class="btn-secondary" id="downloadBtn">Download Foto</button>
+      <button class="btn-outline" id="retakeBtn">Ulangi</button>
+    </div>
+  </div>
+
+  <script>
+    const video = document.getElementById('video');
+    const countdownEl = document.getElementById('countdown');
+    const startBtn = document.getElementById('startBtn');
+    const switchBtn = document.getElementById('switchBtn');
+    const filterSelect = document.getElementById('filter');
+    const layoutSelect = document.getElementById('layout');
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+    const resultArea = document.getElementById('result-area');
+    const downloadBtn = document.getElementById('downloadBtn');
+    const retakeBtn = document.getElementById('retakeBtn');
+
+    let stream = null;
+    let facingMode = 'user';
+    let frameColor = '#c4d599';
+    let textColor = '#2c351a';
+    let photos = [];
+
+    async function startCamera() {
+      if (stream) stream.getTracks().forEach(t => t.stop());
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode, width: { ideal: 1280 }, height: { ideal: 960 } },
+          audio: false
+        });
+        video.srcObject = stream;
+        video.style.transform = facingMode === 'user' ? 'scaleX(-1)' : 'none';
+      } catch (err) {
+        alert('Kamera tidak bisa diakses. Pastikan dibuka lewat link HTTPS dan izin kamera aktif.');
+      }
+    }
+
+    switchBtn.onclick = () => {
+      facingMode = facingMode === 'user' ? 'environment' : 'user';
+      startCamera();
+    };
+
+    filterSelect.onchange = () => {
+      video.style.filter = filterSelect.value;
+    };
+
+    document.querySelectorAll('.swatch').forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll('.swatch').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        frameColor = btn.dataset.color;
+        textColor = btn.dataset.text;
+        if (photos.length === 4) renderFrame();
+      };
+    });
+
+    layoutSelect.onchange = () => {
+      if (photos.length === 4) renderFrame();
+    };
+
+    function wait(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+    async function capturePose() {
+      for (let i = 3; i >= 1; i--) {
+        countdownEl.textContent = i;
+        await wait(900);
+      }
+      countdownEl.textContent = '📸';
+      const off = document.createElement('canvas');
+      off.width = 640;
+      off.height = 480;
+      const octx = off.getContext('2d');
+      octx.filter = filterSelect.value;
+      if (facingMode === 'user') {
+        octx.translate(off.width, 0);
+        octx.scale(-1, 1);
+      }
+      octx.drawImage(video, 0, 0, off.width, off.height);
+      await wait(250);
+      countdownEl.textContent = '';
+      return off;
+    }
+
+    function drawRoundedImage(img, x, y, w, h, r) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + w - r, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+      ctx.lineTo(x + w, y + h - r);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      ctx.lineTo(x + r, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+      ctx.lineTo(x, y + r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
+      ctx.clip();
+      ctx.drawImage(img, x, y, w, h);
+      ctx.restore();
+    }
+
+    function renderFrame() {
+      const layout = layoutSelect.value;
+      const pad = 36;
+      const gap = 18;
+      const headerH = 110;
+      const footerH = 90;
+
+      if (layout === 'strip') {
+        const pw = 520, ph = 390;
+        canvas.width = pw + pad * 2;
+        canvas.height = headerH + ph * 4 + gap * 3 + footerH;
+      } else {
+        const pw = 420, ph = 315;
+        canvas.width = pw * 2 + gap + pad * 2;
+        canvas.height = headerH + ph * 2 + gap + footerH;
+      }
+
+      // Background frame
+      ctx.fillStyle = frameColor;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Bingkai garis ganda tipis (double border)
+      ctx.save();
+      ctx.strokeStyle = textColor;
+      ctx.globalAlpha = 0.28;
+      ctx.lineWidth = 2;
+      ctx.strokeRect(14, 14, canvas.width - 28, canvas.height - 28);
+      ctx.lineWidth = 1;
+      ctx.strokeRect(20, 20, canvas.width - 40, canvas.height - 40);
+      ctx.restore();
+
+      // Foto dengan sudut rounded
+      if (layout === 'strip') {
+        const pw = 520, ph = 390;
+        photos.forEach((p, idx) => {
+          drawRoundedImage(p, pad, headerH + idx * (ph + gap), pw, ph, 14);
+        });
+      } else {
+        const pw = 420, ph = 315;
+        photos.forEach((p, idx) => {
+          const col = idx % 2;
+          const row = Math.floor(idx / 2);
+          drawRoundedImage(p, pad + col * (pw + gap), headerH + row * (ph + gap), pw, ph, 14);
+        });
+      }
+
+      // Header teks pengantin
+      ctx.fillStyle = textColor;
+      ctx.textAlign = 'center';
+      ctx.font = '500 14px Poppins, sans-serif';
+      ctx.fillText('— THE WEDDING OF —', canvas.width / 2, 48);
+      ctx.font = '600 34px "Playfair Display", serif';
+      ctx.fillText('Rahma & Husain', canvas.width / 2, 86);
+
+      // Footer tanggal
+      ctx.font = '500 17px Poppins, sans-serif';
+      ctx.fillText('26 Desember 2026', canvas.width / 2, canvas.height - 46);
+
+      // Watermark kecil @upivite
+      ctx.save();
+      ctx.globalAlpha = 0.5;
+      ctx.font = '400 12px Poppins, sans-serif';
+      ctx.fillText('@upivite', canvas.width / 2, canvas.height - 26);
+      ctx.restore();
+    }
+
+    startBtn.onclick = async () => {
+      startBtn.disabled = true;
+      resultArea.style.display = 'none';
+      photos = [];
+      for (let i = 0; i < 4; i++) {
+        const shot = await capturePose();
+        photos.push(shot);
+        await wait(500);
+      }
+      renderFrame();
+      resultArea.style.display = 'flex';
+      startBtn.disabled = false;
+      resultArea.scrollIntoView({ behavior: 'smooth' });
+    };
+
+    downloadBtn.onclick = () => {
+      const link = document.createElement('a');
+      link.download = 'photobooth-rahma-husain.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    };
+
+    retakeBtn.onclick = () => {
+      resultArea.style.display = 'none';
+      photos = [];
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    startCamera();
+  </script>
+</body>
+</html>
