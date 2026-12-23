@@ -17,30 +17,214 @@
       min-height: 100vh;
       padding: 16px;
     }
+    .header {
+      text-align: center;
+      margin-bottom: 16px;
+    }
     h1 {
       font-family: 'Playfair Display', serif;
-      font-size: 1.5rem;
+      font-size: 1.55rem;
       color: #a5565c;
-      margin-bottom: 4px;
+      margin-bottom: 2px;
     }
     .subtitle {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: #7a6a65;
-      margin-bottom: 14px;
     }
-    .controls {
+
+    /* ======= STEP 1: GALERI TEMPLATE ======= */
+    #galleryStep {
+      width: 100%;
+      max-width: 480px;
+    }
+    .gallery-title {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .gallery-desc {
+      font-size: 0.78rem;
+      color: #7a6a65;
+      margin-bottom: 12px;
+    }
+    .tab-row {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 12px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+    .tab-btn {
+      padding: 6px 14px;
+      border-radius: 20px;
+      border: 1.5px solid #e0d4ce;
+      background: #fff;
+      color: #4a3a37;
+      font-size: 0.78rem;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .tab-btn.active {
+      background: #a5565c;
+      color: #fff;
+      border-color: #a5565c;
+      font-weight: 500;
+    }
+    .template-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .tpl-card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s, border-color 0.15s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .tpl-card:active {
+      transform: scale(0.97);
+    }
+    .tpl-card:hover {
+      border-color: #a5565c;
+    }
+    .tpl-preview-box {
+      width: 100%;
+      height: 190px;
+      border-radius: 10px;
+      background: #f0ebe5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      margin-bottom: 8px;
+      position: relative;
+    }
+    .tpl-preview-box img {
+      max-height: 100%;
+      max-width: 100%;
+      object-fit: contain;
+    }
+    .tpl-badge {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      background: rgba(58, 43, 40, 0.8);
+      color: #fff;
+      font-size: 0.65rem;
+      padding: 2px 7px;
+      border-radius: 10px;
+    }
+    .tpl-name {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #3a2b28;
+    }
+    .tpl-sub {
+      font-size: 0.68rem;
+      color: #8a7974;
+    }
+
+    /* Preview Mini untuk Template Minimalis */
+    .mini-preview {
+      height: 88%;
+      aspect-ratio: 1 / 3;
+      border-radius: 4px;
+      padding: 6px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+    }
+    .mini-preview.grid {
+      aspect-ratio: 2 / 3;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr auto;
+      gap: 3px;
+      padding: 6px;
+    }
+    .mini-hole {
+      width: 100%;
+      flex: 1;
+      background: rgba(255,255,255,0.65);
+      border-radius: 2px;
+      margin: 1.5px 0;
+    }
+    .mini-preview.grid .mini-hole {
+      height: 100%;
+      margin: 0;
+    }
+    .mini-text {
+      font-size: 0.4rem;
+      font-weight: 600;
+      text-align: center;
+      line-height: 1.1;
+      margin-top: 2px;
+      grid-column: span 2;
+    }
+
+    /* ======= STEP 2: KAMERA ======= */
+    #cameraStep {
+      display: none;
       width: 100%;
       max-width: 420px;
-      background: #fff;
-      border-radius: 16px;
-      padding: 14px;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.06);
-      margin-bottom: 14px;
+      flex-direction: column;
+      align-items: center;
     }
-    .group { margin-bottom: 12px; }
-    .group:last-child { margin-bottom: 0; }
-    .label {
+    .top-bar {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      background: #fff;
+      padding: 8px 12px;
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+    .back-btn {
+      background: none;
+      border: none;
+      color: #a5565c;
+      font-weight: 600;
+      font-size: 0.82rem;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .selected-info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
       font-size: 0.78rem;
+      font-weight: 500;
+    }
+    .selected-thumb {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      object-fit: cover;
+      border: 1px solid #e0d4ce;
+    }
+    .controls-inline {
+      width: 100%;
+      background: #fff;
+      border-radius: 14px;
+      padding: 10px 12px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      margin-bottom: 10px;
+    }
+    .label {
+      font-size: 0.74rem;
       font-weight: 600;
       margin-bottom: 6px;
       display: block;
@@ -52,15 +236,14 @@
       gap: 6px;
     }
     button.chip {
-      padding: 7px 12px;
+      padding: 6px 12px;
       border-radius: 20px;
       border: 1.5px solid #e0d4ce;
       background: #fff;
       color: #4a3a37;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-family: inherit;
       cursor: pointer;
-      transition: all 0.2s;
     }
     button.chip.active {
       background: #a5565c;
@@ -68,22 +251,9 @@
       border-color: #a5565c;
       font-weight: 500;
     }
-    .color-dot {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      border: 2px solid #e0d4ce;
-      cursor: pointer;
-      transition: transform 0.15s;
-    }
-    .color-dot.active {
-      border-color: #3a2b28;
-      transform: scale(1.15);
-    }
     .camera-box {
       position: relative;
       width: 100%;
-      max-width: 420px;
       border-radius: 16px;
       overflow: hidden;
       background: #111;
@@ -96,6 +266,14 @@
       height: 100%;
       object-fit: cover;
       transform: scaleX(-1);
+    }
+    #filterTint {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      display: none;
+      background: radial-gradient(circle, rgba(255,130,145,0.14) 0%, rgba(255,160,150,0.06) 100%);
+      mix-blend-mode: soft-light;
     }
     #countdown {
       position: absolute;
@@ -111,7 +289,6 @@
     }
     .action-btn {
       width: 100%;
-      max-width: 420px;
       padding: 13px;
       border: none;
       border-radius: 12px;
@@ -123,6 +300,8 @@
     }
     #startBtn { background: #a5565c; color: #fff; }
     #startBtn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    /* ======= STEP 3: HASIL ======= */
     #resultSection {
       display: none;
       width: 100%;
@@ -155,45 +334,45 @@
       border: 1.5px solid #d5c7c1;
       margin-bottom: 0;
     }
-    #filterTint {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      display: none;
-      background: radial-gradient(circle, rgba(255,130,145,0.14) 0%, rgba(255,160,150,0.06) 100%);
-      mix-blend-mode: soft-light;
+    #changeTplBtn {
+      width: 100%;
+      background: #f0ebe5;
+      color: #5c4643;
+      margin-bottom: 0;
     }
   </style>
 </head>
 <body>
 
-  <h1>Rahmah &amp; Husain</h1>
-  <div class="subtitle">26 Desember 2026 &bull; Photobooth by @upivite</div>
+  <div class="header">
+    <h1>Rahmah &amp; Husain</h1>
+    <div class="subtitle">26 Desember 2026 &bull; Photobooth by @upivite</div>
+  </div>
 
-  <div class="controls">
-    <div class="group">
-      <span class="label">1. Pilih Gaya Frame</span>
-      <div class="btn-row" id="styleBtns">
-        <button class="chip active" data-style="custom">Desain Custom</button>
-        <button class="chip" data-style="minimal">Minimalis</button>
-      </div>
+  <!-- STEP 1: PILIH TEMPLATE DARI GALERI -->
+  <div id="galleryStep">
+    <div class="gallery-title">Pilih Gaya Photo Booth Kamu</div>
+    <div class="gallery-desc">Ketuk salah satu template di bawah ini untuk langsung mulai foto.</div>
+
+    <div class="tab-row" id="tabRow">
+      <button class="tab-btn active" data-tab="all">Semua (18)</button>
+      <button class="tab-btn" data-tab="strip">Strip 3 Pose</button>
+      <button class="tab-btn" data-tab="grid">Grid 4 Pose</button>
+      <button class="tab-btn" data-tab="minimal">Minimalis</button>
     </div>
 
-    <div class="group">
-      <span class="label">2. Pilih Layout</span>
-      <div class="btn-row" id="layoutBtns">
-        <button class="chip active" data-layout="strip">Strip Panjang (3 Pose)</button>
-        <button class="chip" data-layout="grid">Grid 2×2 (4 Pose)</button>
-      </div>
+    <div class="template-grid" id="templateGrid"></div>
+  </div>
+
+  <!-- STEP 2: KAMERA -->
+  <div id="cameraStep">
+    <div class="top-bar">
+      <button class="back-btn" id="backToGalleryBtn">&larr; Ganti Template</button>
+      <div class="selected-info" id="selectedInfo"></div>
     </div>
 
-    <div class="group">
-      <span class="label">3. Pilih Warna Frame</span>
-      <div class="btn-row" id="colorPalette"></div>
-    </div>
-
-    <div class="group">
-      <span class="label">4. Pilih Filter</span>
+    <div class="controls-inline">
+      <span class="label">Pilih Filter Foto</span>
       <div class="btn-row" id="filterBtns">
         <button class="chip active" data-filter="natural">Natural</button>
         <button class="chip" data-filter="fresh">Bright &amp; Fresh</button>
@@ -201,51 +380,51 @@
         <button class="chip" data-filter="bw">B&amp;W</button>
       </div>
     </div>
+
+    <div class="camera-box" id="cameraBox">
+      <video id="video" autoplay playsinline muted></video>
+      <div id="filterTint"></div>
+      <div id="countdown">3</div>
+    </div>
+
+    <button class="action-btn" id="startBtn">Mulai Foto</button>
   </div>
 
-  <div class="camera-box" id="cameraBox">
-    <video id="video" autoplay playsinline muted></video>
-    <div id="filterTint"></div>
-    <div id="countdown">3</div>
-  </div>
-
-  <button class="action-btn" id="startBtn">Mulai Foto (3 Pose)</button>
-
+  <!-- STEP 3: HASIL -->
   <div id="resultSection">
     <canvas id="outputCanvas"></canvas>
     <div class="result-actions">
       <button class="action-btn" id="downloadBtn">Download Foto</button>
-      <button class="action-btn" id="retakeBtn">Ulangi</button>
+      <button class="action-btn" id="retakeBtn">Foto Ulang</button>
     </div>
+    <button class="action-btn" id="changeTplBtn">Pilih Template Lain</button>
   </div>
 
   <script>
-    const CUSTOM_FRAMES = {
-      strip: [
-        { id: 'maroon', color: '#6b272c', file: 'strip-maroon.png' },
-        { id: 'cream',  color: '#e5dccb', file: 'strip-cream.png' },
-        { id: 'pink',   color: '#f4c6ce', file: 'strip-pink.png' },
-        { id: 'orange', color: '#f4bc9c', file: 'strip-orange.png' },
-        { id: 'white',  color: '#f9f8f4', file: 'strip-white.png' },
-        { id: 'yellow', color: '#f9e9a8', file: 'strip-yellow.png' },
-        { id: 'blue',   color: '#c9f0f7', file: 'strip-blue.png' }
-      ],
-      grid: [
-        { id: 'maroon', color: '#6b272c', file: 'grid-maroon.png' },
-        { id: 'cream',  color: '#e5dccb', file: 'grid-cream.png' },
-        { id: 'pink',   color: '#f4c6ce', file: 'grid-pink.png' },
-        { id: 'orange', color: '#f4bc9c', file: 'grid-orange.png' },
-        { id: 'white',  color: '#f9f8f4', file: 'grid-white.png' },
-        { id: 'yellow', color: '#f9e9a8', file: 'grid-yellow.png' },
-        { id: 'blue',   color: '#c9f0f7', file: 'grid-blue.png' }
-      ]
-    };
+    const TEMPLATES = [
+      // STRIP CUSTOM (7)
+      { id: 's-maroon', style: 'custom', layout: 'strip', name: 'Strip Maroon',  color: '#6b272c', file: 'strip-maroon.png' },
+      { id: 's-cream',  style: 'custom', layout: 'strip', name: 'Strip Cream',   color: '#e5dccb', file: 'strip-cream.png' },
+      { id: 's-pink',   style: 'custom', layout: 'strip', name: 'Strip Pink',    color: '#f4c6ce', file: 'strip-pink.png' },
+      { id: 's-orange', style: 'custom', layout: 'strip', name: 'Strip Peach',   color: '#f4bc9c', file: 'strip-orange.png' },
+      { id: 's-white',  style: 'custom', layout: 'strip', name: 'Strip Putih',   color: '#f9f8f4', file: 'strip-white.png' },
+      { id: 's-yellow', style: 'custom', layout: 'strip', name: 'Strip Kuning',  color: '#f9e9a8', file: 'strip-yellow.png' },
+      { id: 's-blue',   style: 'custom', layout: 'strip', name: 'Strip Biru',    color: '#c9f0f7', file: 'strip-blue.png' },
 
-    const MINIMAL_COLORS = [
-      { id: 'maroon', color: '#a5565c', text: '#ffffff' },
-      { id: 'sage',   color: '#c4d599', text: '#2f3b18' },
-      { id: 'cream',  color: '#f5efe6', text: '#5c4643' },
-      { id: 'black',  color: '#222222', text: '#ffffff' }
+      // GRID CUSTOM (7)
+      { id: 'g-maroon', style: 'custom', layout: 'grid', name: 'Grid Maroon', color: '#6b272c', file: 'grid-maroon.png' },
+      { id: 'g-cream',  style: 'custom', layout: 'grid', name: 'Grid Cream',  color: '#e5dccb', file: 'grid-cream.png' },
+      { id: 'g-pink',   style: 'custom', layout: 'grid', name: 'Grid Pink',   color: '#f4c6ce', file: 'grid-pink.png' },
+      { id: 'g-orange', style: 'custom', layout: 'grid', name: 'Grid Peach',  color: '#f4bc9c', file: 'grid-orange.png' },
+      { id: 'g-white',  style: 'custom', layout: 'grid', name: 'Grid Putih',  color: '#f9f8f4', file: 'grid-white.png' },
+      { id: 'g-yellow', style: 'custom', layout: 'grid', name: 'Grid Kuning', color: '#f9e9a8', file: 'grid-yellow.png' },
+      { id: 'g-blue',   style: 'custom', layout: 'grid', name: 'Grid Biru',   color: '#c9f0f7', file: 'grid-blue.png' },
+
+      // MINIMALIS (4)
+      { id: 'm-s-maroon', style: 'minimal', layout: 'strip', name: 'Minimalis Maroon', color: '#a5565c', text: '#ffffff' },
+      { id: 'm-s-sage',   style: 'minimal', layout: 'strip', name: 'Minimalis Sage',   color: '#c4d599', text: '#2f3b18' },
+      { id: 'm-g-cream',  style: 'minimal', layout: 'grid',  name: 'Minimalis Cream',  color: '#f5efe6', text: '#5c4643' },
+      { id: 'm-g-black',  style: 'minimal', layout: 'grid',  name: 'Minimalis Hitam',  color: '#222222', text: '#ffffff' }
     ];
 
     const FILTERS = {
@@ -255,103 +434,127 @@
       bw:      { css: 'grayscale(1) contrast(1.12) brightness(1.04)', tint: false }
     };
 
-    let state = {
-      style: 'custom',
-      layout: 'strip',
-      colorIdx: 0,
-      filter: 'natural'
-    };
-
+    let selectedTemplate = TEMPLATES[0];
+    let currentFilter = 'natural';
     let photos = [];
+    let cameraStarted = false;
+
+    const galleryStep = document.getElementById('galleryStep');
+    const cameraStep = document.getElementById('cameraStep');
+    const resultSection = document.getElementById('resultSection');
+    const templateGrid = document.getElementById('templateGrid');
+    const selectedInfo = document.getElementById('selectedInfo');
     const video = document.getElementById('video');
     const filterTint = document.getElementById('filterTint');
     const countdownEl = document.getElementById('countdown');
     const startBtn = document.getElementById('startBtn');
-    const cameraBox = document.getElementById('cameraBox');
-    const resultSection = document.getElementById('resultSection');
     const outputCanvas = document.getElementById('outputCanvas');
-    const colorPalette = document.getElementById('colorPalette');
 
-    async function initCamera() {
+    function renderGallery(filterTab = 'all') {
+      templateGrid.innerHTML = '';
+      const list = TEMPLATES.filter(t => {
+        if (filterTab === 'all') return true;
+        if (filterTab === 'minimal') return t.style === 'minimal';
+        return t.style === 'custom' && t.layout === filterTab;
+      });
+
+      list.forEach(tpl => {
+        const card = document.createElement('div');
+        card.className = 'tpl-card';
+
+        let previewHTML = '';
+        const badgeText = tpl.layout === 'strip' ? '3 Pose' : '4 Pose';
+
+        if (tpl.style === 'custom') {
+          previewHTML = `
+            <div class="tpl-preview-box" style="background:${tpl.color}22;">
+              <span class="tpl-badge">${badgeText}</span>
+              <img src="${tpl.file}" alt="${tpl.name}" loading="lazy" />
+            </div>
+          `;
+        } else {
+          const holes = tpl.layout === 'strip'
+            ? `<div class="mini-hole"></div><div class="mini-hole"></div><div class="mini-hole"></div>`
+            : `<div class="mini-hole"></div><div class="mini-hole"></div><div class="mini-hole"></div><div class="mini-hole"></div>`;
+          previewHTML = `
+            <div class="tpl-preview-box">
+              <span class="tpl-badge">${badgeText}</span>
+              <div class="mini-preview ${tpl.layout}" style="background:${tpl.color}; color:${tpl.text};">
+                ${holes}
+                <div class="mini-text">R &amp; H</div>
+              </div>
+            </div>
+          `;
+        }
+
+        card.innerHTML = `
+          ${previewHTML}
+          <div class="tpl-name">${tpl.name}</div>
+          <div class="tpl-sub">${tpl.style === 'custom' ? 'Desain Custom' : 'Polos Minimalis'}</div>
+        `;
+        card.onclick = () => selectTemplate(tpl);
+        templateGrid.appendChild(card);
+      });
+    }
+
+    document.querySelectorAll('#tabRow .tab-btn').forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll('#tabRow .tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderGallery(btn.dataset.tab);
+      };
+    });
+
+    async function ensureCamera() {
+      if (cameraStarted) return;
       try {
         const stream = await navigator.mediaDevices.getUserMedia({
           video: { facingMode: 'user', width: { ideal: 1280 }, height: { ideal: 1280 } },
           audio: false
         });
         video.srcObject = stream;
+        cameraStarted = true;
       } catch (err) {
         alert('Kamera tidak bisa diakses. Pastikan izin kamera diaktifkan di browser.');
       }
     }
-    initCamera();
 
-    function renderColorPalette() {
-      colorPalette.innerHTML = '';
-      const list = state.style === 'custom' ? CUSTOM_FRAMES[state.layout] : MINIMAL_COLORS;
-      if (state.colorIdx >= list.length) state.colorIdx = 0;
-
-      list.forEach((item, idx) => {
-        const dot = document.createElement('div');
-        dot.className = 'color-dot' + (idx === state.colorIdx ? ' active' : '');
-        dot.style.backgroundColor = item.color;
-        dot.onclick = () => {
-          state.colorIdx = idx;
-          renderColorPalette();
-          if (photos.length > 0) renderResult();
-        };
-        colorPalette.appendChild(dot);
-      });
-    }
-
-    function updateStartBtnText() {
-      const count = state.layout === 'strip' ? 3 : 4;
+    function selectTemplate(tpl) {
+      selectedTemplate = tpl;
+      const count = tpl.layout === 'strip' ? 3 : 4;
       startBtn.textContent = `Mulai Foto (${count} Pose)`;
+
+      if (tpl.style === 'custom') {
+        selectedInfo.innerHTML = `<img src="${tpl.file}" class="selected-thumb" /><span>${tpl.name}</span>`;
+      } else {
+        selectedInfo.innerHTML = `<div class="selected-thumb" style="background:${tpl.color};"></div><span>${tpl.name}</span>`;
+      }
+
+      galleryStep.style.display = 'none';
+      resultSection.style.display = 'none';
+      cameraStep.style.display = 'flex';
+      ensureCamera();
     }
 
-    function applyVideoFilter() {
-      const f = FILTERS[state.filter];
-      video.style.filter = f.css;
-      filterTint.style.display = f.tint ? 'block' : 'none';
-    }
-
-    document.querySelectorAll('#styleBtns .chip').forEach(btn => {
-      btn.onclick = () => {
-        document.querySelectorAll('#styleBtns .chip').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        state.style = btn.dataset.style;
-        state.colorIdx = 0;
-        renderColorPalette();
-        if (photos.length > 0) renderResult();
-      };
-    });
-
-    document.querySelectorAll('#layoutBtns .chip').forEach(btn => {
-      btn.onclick = () => {
-        document.querySelectorAll('#layoutBtns .chip').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        state.layout = btn.dataset.layout;
-        state.colorIdx = 0;
-        renderColorPalette();
-        updateStartBtnText();
-        if (photos.length > 0 && resultSection.style.display === 'flex') {
-          resultSection.style.display = 'none';
-          cameraBox.style.display = 'block';
-          startBtn.style.display = 'block';
-        }
-      };
-    });
+    document.getElementById('backToGalleryBtn').onclick = () => {
+      cameraStep.style.display = 'none';
+      galleryStep.style.display = 'block';
+    };
+    document.getElementById('changeTplBtn').onclick = () => {
+      resultSection.style.display = 'none';
+      galleryStep.style.display = 'block';
+    };
 
     document.querySelectorAll('#filterBtns .chip').forEach(btn => {
       btn.onclick = () => {
         document.querySelectorAll('#filterBtns .chip').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
-        state.filter = btn.dataset.filter;
-        applyVideoFilter();
-        if (photos.length > 0) renderResult();
+        currentFilter = btn.dataset.filter;
+        const f = FILTERS[currentFilter];
+        video.style.filter = f.css;
+        filterTint.style.display = f.tint ? 'block' : 'none';
       };
     });
-
-    renderColorPalette();
 
     function drawImageCover(ctx, source, dx, dy, dWidth, dHeight) {
       const sWidth = source.videoWidth || source.width;
@@ -384,7 +587,7 @@
     function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
 
     startBtn.onclick = async () => {
-      const total = state.layout === 'strip' ? 3 : 4;
+      const total = selectedTemplate.layout === 'strip' ? 3 : 4;
       photos = [];
       startBtn.disabled = true;
 
@@ -400,18 +603,17 @@
       }
 
       startBtn.disabled = false;
-      cameraBox.style.display = 'none';
-      startBtn.style.display = 'none';
+      cameraStep.style.display = 'none';
       resultSection.style.display = 'flex';
       renderResult();
     };
 
     function drawFilteredPhoto(ctx, photo, x, y, w, h) {
       ctx.save();
-      ctx.filter = FILTERS[state.filter].css;
+      ctx.filter = FILTERS[currentFilter].css;
       drawImageCover(ctx, photo, x, y, w, h);
       ctx.filter = 'none';
-      if (FILTERS[state.filter].tint) {
+      if (FILTERS[currentFilter].tint) {
         ctx.fillStyle = 'rgba(255, 130, 145, 0.12)';
         ctx.fillRect(x, y, w, h);
       }
@@ -420,7 +622,8 @@
 
     function renderResult() {
       const ctx = outputCanvas.getContext('2d');
-      const isStrip = state.layout === 'strip';
+      const tpl = selectedTemplate;
+      const isStrip = tpl.layout === 'strip';
 
       const W = isStrip ? 600 : 1200;
       const H = 1800;
@@ -440,16 +643,15 @@
             { x: 618, y: 716, w: 492, h: 615 }
           ];
 
-      if (state.style === 'minimal') {
-        const theme = MINIMAL_COLORS[state.colorIdx];
-        ctx.fillStyle = theme.color;
-        ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = tpl.color;
+      ctx.fillRect(0, 0, W, H);
 
-        slots.forEach((s, i) => {
-          if (photos[i]) drawFilteredPhoto(ctx, photos[i], s.x, s.y, s.w, s.h);
-        });
+      slots.forEach((s, i) => {
+        if (photos[i]) drawFilteredPhoto(ctx, photos[i], s.x, s.y, s.w, s.h);
+      });
 
-        ctx.fillStyle = theme.text;
+      if (tpl.style === 'minimal') {
+        ctx.fillStyle = tpl.text;
         ctx.textAlign = 'center';
         if (isStrip) {
           ctx.font = 'italic 24px "Playfair Display", serif';
@@ -469,20 +671,12 @@
           ctx.fillText('26 Desember 2026  •  @upivite', W / 2, 1615);
         }
       } else {
-        const chosen = CUSTOM_FRAMES[state.layout][state.colorIdx];
-        ctx.fillStyle = chosen.color;
-        ctx.fillRect(0, 0, W, H);
-
-        slots.forEach((s, i) => {
-          if (photos[i]) drawFilteredPhoto(ctx, photos[i], s.x, s.y, s.w, s.h);
-        });
-
         const frameImg = new Image();
         frameImg.crossOrigin = 'anonymous';
         frameImg.onload = () => {
           ctx.drawImage(frameImg, 0, 0, W, H);
         };
-        frameImg.src = chosen.file + '?v=' + Date.now();
+        frameImg.src = tpl.file + '?v=' + Date.now();
       }
     }
 
@@ -495,9 +689,10 @@
 
     document.getElementById('retakeBtn').onclick = () => {
       resultSection.style.display = 'none';
-      cameraBox.style.display = 'block';
-      startBtn.style.display = 'block';
+      cameraStep.style.display = 'flex';
     };
+
+    renderGallery('all');
   </script>
 </body>
 </html>
