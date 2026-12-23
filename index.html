@@ -3,52 +3,93 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Photo Booth - The Wedding of Rahma & Husain</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <title>Photobooth Rahmah & Husain</title>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: 'Poppins', sans-serif;
-      background: #f6f4ef;
-      color: #2f2a28;
+      background: #f9f6f2;
+      color: #3a2b28;
       display: flex;
       flex-direction: column;
       align-items: center;
       min-height: 100vh;
       padding: 16px;
     }
-    header {
-      text-align: center;
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: #a5565c;
+      margin-bottom: 4px;
+    }
+    .subtitle {
+      font-size: 0.8rem;
+      color: #7a6a65;
       margin-bottom: 14px;
     }
-    header p {
-      font-size: 11px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: #a5565c;
+    .controls {
+      width: 100%;
+      max-width: 420px;
+      background: #fff;
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+      margin-bottom: 14px;
+    }
+    .group { margin-bottom: 12px; }
+    .group:last-child { margin-bottom: 0; }
+    .label {
+      font-size: 0.78rem;
       font-weight: 600;
+      margin-bottom: 6px;
+      display: block;
+      color: #5c4643;
     }
-    header h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: 24px;
-      color: #2f2a28;
-      margin: 2px 0;
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
     }
-    header span {
-      font-size: 12px;
-      color: #6b635f;
+    button.chip {
+      padding: 7px 12px;
+      border-radius: 20px;
+      border: 1.5px solid #e0d4ce;
+      background: #fff;
+      color: #4a3a37;
+      font-size: 0.78rem;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    button.chip.active {
+      background: #a5565c;
+      color: #fff;
+      border-color: #a5565c;
+      font-weight: 500;
+    }
+    .color-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid #e0d4ce;
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+    .color-dot.active {
+      border-color: #3a2b28;
+      transform: scale(1.15);
     }
     .camera-box {
       position: relative;
       width: 100%;
-      max-width: 380px;
-      aspect-ratio: 4/3;
-      background: #1a1a1a;
+      max-width: 420px;
       border-radius: 16px;
       overflow: hidden;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+      background: #111;
+      aspect-ratio: 3 / 4;
+      margin-bottom: 12px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.12);
     }
     video {
       width: 100%;
@@ -59,329 +100,404 @@
     #countdown {
       position: absolute;
       inset: 0;
-      display: flex;
+      display: none;
       align-items: center;
       justify-content: center;
-      font-size: 76px;
+      font-size: 5rem;
       font-weight: 600;
       color: #fff;
-      text-shadow: 0 4px 20px rgba(0,0,0,0.5);
-      pointer-events: none;
+      background: rgba(0,0,0,0.28);
+      text-shadow: 0 4px 16px rgba(0,0,0,0.4);
     }
-    .controls {
+    .action-btn {
       width: 100%;
-      max-width: 380px;
-      margin-top: 14px;
-      display: flex;
+      max-width: 420px;
+      padding: 13px;
+      border: none;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      margin-bottom: 8px;
+    }
+    #startBtn { background: #a5565c; color: #fff; }
+    #startBtn:disabled { opacity: 0.6; cursor: not-allowed; }
+    #resultSection {
+      display: none;
+      width: 100%;
+      max-width: 420px;
       flex-direction: column;
+      align-items: center;
       gap: 10px;
     }
-    .row {
+    canvas#outputCanvas {
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.14);
+    }
+    .result-actions {
       display: flex;
       gap: 8px;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-    button, select {
-      font-family: 'Poppins', sans-serif;
-      border: none;
-      border-radius: 10px;
-      padding: 10px 14px;
-      font-size: 13px;
-      font-weight: 500;
-      cursor: pointer;
-    }
-    select {
-      background: #fff;
-      color: #2f2a28;
-      border: 1px solid #ddd6ce;
-      flex: 1;
-    }
-    .btn-primary {
-      background: #a5565c;
-      color: #fff;
       width: 100%;
-      padding: 13px;
-      font-size: 14px;
-      font-weight: 600;
     }
-    .btn-primary:disabled { opacity: 0.6; }
-    .btn-secondary {
+    #downloadBtn {
+      flex: 2;
       background: #c4d599;
-      color: #2c351a;
+      color: #2f3b18;
+      margin-bottom: 0;
+    }
+    #retakeBtn {
       flex: 1;
-      font-weight: 600;
-    }
-    .btn-outline {
       background: #fff;
-      color: #2f2a28;
-      border: 1px solid #d5cec6;
+      color: #4a3a37;
+      border: 1.5px solid #d5c7c1;
+      margin-bottom: 0;
     }
-    .swatch {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      border: 2px solid #fff;
-      box-shadow: 0 0 0 1px #bbb;
-      padding: 0;
-    }
-    .swatch.active { box-shadow: 0 0 0 2.5px #a5565c; }
-    #result-area {
-      margin-top: 20px;
-      width: 100%;
-      max-width: 380px;
+    #filterTint {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
       display: none;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-    }
-    canvas {
-      width: 100%;
-      max-width: 280px;
-      border-radius: 10px;
-      box-shadow: 0 10px 28px rgba(0,0,0,0.15);
+      background: radial-gradient(circle, rgba(255,130,145,0.14) 0%, rgba(255,160,150,0.06) 100%);
+      mix-blend-mode: soft-light;
     }
   </style>
 </head>
 <body>
 
-  <header>
-    <p>The Wedding of</p>
-    <h1>Rahma & Husain</h1>
-    <span>26 Desember 2026</span>
-  </header>
-
-  <div class="camera-box">
-    <video id="video" autoplay playsinline muted></video>
-    <div id="countdown"></div>
-  </div>
+  <h1>Rahmah &amp; Husain</h1>
+  <div class="subtitle">26 Desember 2026 &bull; Photobooth by @upivite</div>
 
   <div class="controls">
-    <div class="row">
-      <select id="layout">
-        <option value="strip">Strip 4-Cut</option>
-        <option value="grid">Grid 2x2</option>
-      </select>
-      <select id="filter">
-        <option value="none">Natural</option>
-        <option value="sepia(0.25) contrast(1.05) brightness(1.03)">Warm Romantic</option>
-        <option value="grayscale(1) contrast(1.1)">B&W Classic</option>
-        <option value="brightness(1.08) contrast(0.95) saturate(1.1)">Soft Dreamy</option>
-      </select>
-      <button class="btn-outline" id="switchBtn">Balik Kamera</button>
+    <div class="group">
+      <span class="label">1. Pilih Gaya Frame</span>
+      <div class="btn-row" id="styleBtns">
+        <button class="chip active" data-style="custom">Desain Custom</button>
+        <button class="chip" data-style="minimal">Minimalis</button>
+      </div>
     </div>
 
-    <div class="row" aria-label="Pilih Warna Frame">
-      <button class="swatch active" style="background:#c4d599" data-color="#c4d599" data-text="#2c351a" title="Sage"></button>
-      <button class="swatch" style="background:#a5565c" data-color="#a5565c" data-text="#ffffff" title="Maroon"></button>
-      <button class="swatch" style="background:#f6f1e7" data-color="#f6f1e7" data-text="#3a332d" title="Ivory"></button>
-      <button class="swatch" style="background:#ffffff" data-color="#ffffff" data-text="#2f2a28" title="White"></button>
-      <button class="swatch" style="background:#232120" data-color="#232120" data-text="#ffffff" title="Black"></button>
+    <div class="group">
+      <span class="label">2. Pilih Layout</span>
+      <div class="btn-row" id="layoutBtns">
+        <button class="chip active" data-layout="strip">Strip Panjang (3 Pose)</button>
+        <button class="chip" data-layout="grid">Grid 2×2 (4 Pose)</button>
+      </div>
     </div>
 
-    <button class="btn-primary" id="startBtn">Mulai Foto (4 Pose)</button>
+    <div class="group">
+      <span class="label">3. Pilih Warna Frame</span>
+      <div class="btn-row" id="colorPalette"></div>
+    </div>
+
+    <div class="group">
+      <span class="label">4. Pilih Filter</span>
+      <div class="btn-row" id="filterBtns">
+        <button class="chip active" data-filter="natural">Natural</button>
+        <button class="chip" data-filter="fresh">Bright &amp; Fresh</button>
+        <button class="chip" data-filter="vintage">Vintage</button>
+        <button class="chip" data-filter="bw">B&amp;W</button>
+      </div>
+    </div>
   </div>
 
-  <div id="result-area">
-    <canvas id="canvas"></canvas>
-    <div class="row" style="width:100%">
-      <button class="btn-secondary" id="downloadBtn">Download Foto</button>
-      <button class="btn-outline" id="retakeBtn">Ulangi</button>
+  <div class="camera-box" id="cameraBox">
+    <video id="video" autoplay playsinline muted></video>
+    <div id="filterTint"></div>
+    <div id="countdown">3</div>
+  </div>
+
+  <button class="action-btn" id="startBtn">Mulai Foto (3 Pose)</button>
+
+  <div id="resultSection">
+    <canvas id="outputCanvas"></canvas>
+    <div class="result-actions">
+      <button class="action-btn" id="downloadBtn">Download Foto</button>
+      <button class="action-btn" id="retakeBtn">Ulangi</button>
     </div>
   </div>
 
   <script>
+    const CUSTOM_FRAMES = {
+      strip: [
+        { id: 'maroon', color: '#6b272c', file: 'strip-maroon.png' },
+        { id: 'cream',  color: '#e5dccb', file: 'strip-cream.png' },
+        { id: 'pink',   color: '#f4c6ce', file: 'strip-pink.png' },
+        { id: 'orange', color: '#f4bc9c', file: 'strip-orange.png' },
+        { id: 'white',  color: '#f9f8f4', file: 'strip-white.png' },
+        { id: 'yellow', color: '#f9e9a8', file: 'strip-yellow.png' },
+        { id: 'blue',   color: '#c9f0f7', file: 'strip-blue.png' }
+      ],
+      grid: [
+        { id: 'maroon', color: '#6b272c', file: 'grid-maroon.png' },
+        { id: 'cream',  color: '#e5dccb', file: 'grid-cream.png' },
+        { id: 'pink',   color: '#f4c6ce', file: 'grid-pink.png' },
+        { id: 'orange', color: '#f4bc9c', file: 'grid-orange.png' },
+        { id: 'white',  color: '#f9f8f4', file: 'grid-white.png' },
+        { id: 'yellow', color: '#f9e9a8', file: 'grid-yellow.png' },
+        { id: 'blue',   color: '#c9f0f7', file: 'grid-blue.png' }
+      ]
+    };
+
+    const MINIMAL_COLORS = [
+      { id: 'maroon', color: '#a5565c', text: '#ffffff' },
+      { id: 'sage',   color: '#c4d599', text: '#2f3b18' },
+      { id: 'cream',  color: '#f5efe6', text: '#5c4643' },
+      { id: 'black',  color: '#222222', text: '#ffffff' }
+    ];
+
+    const FILTERS = {
+      natural: { css: 'none', tint: false },
+      fresh:   { css: 'brightness(1.08) contrast(1.04) saturate(1.18)', tint: true },
+      vintage: { css: 'sepia(0.32) contrast(1.08) brightness(0.98) saturate(0.9)', tint: false },
+      bw:      { css: 'grayscale(1) contrast(1.12) brightness(1.04)', tint: false }
+    };
+
+    let state = {
+      style: 'custom',
+      layout: 'strip',
+      colorIdx: 0,
+      filter: 'natural'
+    };
+
+    let photos = [];
     const video = document.getElementById('video');
+    const filterTint = document.getElementById('filterTint');
     const countdownEl = document.getElementById('countdown');
     const startBtn = document.getElementById('startBtn');
-    const switchBtn = document.getElementById('switchBtn');
-    const filterSelect = document.getElementById('filter');
-    const layoutSelect = document.getElementById('layout');
-    const canvas = document.getElementById('canvas');
-    const ctx = canvas.getContext('2d');
-    const resultArea = document.getElementById('result-area');
-    const downloadBtn = document.getElementById('downloadBtn');
-    const retakeBtn = document.getElementById('retakeBtn');
+    const cameraBox = document.getElementById('cameraBox');
+    const resultSection = document.getElementById('resultSection');
+    const outputCanvas = document.getElementById('outputCanvas');
+    const colorPalette = document.getElementById('colorPalette');
 
-    let stream = null;
-    let facingMode = 'user';
-    let frameColor = '#c4d599';
-    let textColor = '#2c351a';
-    let photos = [];
-
-    async function startCamera() {
-      if (stream) stream.getTracks().forEach(t => t.stop());
+    async function initCamera() {
       try {
-        stream = await navigator.mediaDevices.getUserMedia({
-          video: { facingMode, width: { ideal: 1280 }, height: { ideal: 960 } },
+        const stream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: 'user', width: { ideal: 1280 }, height: { ideal: 1280 } },
           audio: false
         });
         video.srcObject = stream;
-        video.style.transform = facingMode === 'user' ? 'scaleX(-1)' : 'none';
       } catch (err) {
-        alert('Kamera tidak bisa diakses. Pastikan dibuka lewat link HTTPS dan izin kamera aktif.');
+        alert('Kamera tidak bisa diakses. Pastikan izin kamera diaktifkan di browser.');
       }
     }
+    initCamera();
 
-    switchBtn.onclick = () => {
-      facingMode = facingMode === 'user' ? 'environment' : 'user';
-      startCamera();
-    };
+    function renderColorPalette() {
+      colorPalette.innerHTML = '';
+      const list = state.style === 'custom' ? CUSTOM_FRAMES[state.layout] : MINIMAL_COLORS;
+      if (state.colorIdx >= list.length) state.colorIdx = 0;
 
-    filterSelect.onchange = () => {
-      video.style.filter = filterSelect.value;
-    };
+      list.forEach((item, idx) => {
+        const dot = document.createElement('div');
+        dot.className = 'color-dot' + (idx === state.colorIdx ? ' active' : '');
+        dot.style.backgroundColor = item.color;
+        dot.onclick = () => {
+          state.colorIdx = idx;
+          renderColorPalette();
+          if (photos.length > 0) renderResult();
+        };
+        colorPalette.appendChild(dot);
+      });
+    }
 
-    document.querySelectorAll('.swatch').forEach(btn => {
+    function updateStartBtnText() {
+      const count = state.layout === 'strip' ? 3 : 4;
+      startBtn.textContent = `Mulai Foto (${count} Pose)`;
+    }
+
+    function applyVideoFilter() {
+      const f = FILTERS[state.filter];
+      video.style.filter = f.css;
+      filterTint.style.display = f.tint ? 'block' : 'none';
+    }
+
+    document.querySelectorAll('#styleBtns .chip').forEach(btn => {
       btn.onclick = () => {
-        document.querySelectorAll('.swatch').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('#styleBtns .chip').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
-        frameColor = btn.dataset.color;
-        textColor = btn.dataset.text;
-        if (photos.length === 4) renderFrame();
+        state.style = btn.dataset.style;
+        state.colorIdx = 0;
+        renderColorPalette();
+        if (photos.length > 0) renderResult();
       };
     });
 
-    layoutSelect.onchange = () => {
-      if (photos.length === 4) renderFrame();
-    };
+    document.querySelectorAll('#layoutBtns .chip').forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll('#layoutBtns .chip').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.layout = btn.dataset.layout;
+        state.colorIdx = 0;
+        renderColorPalette();
+        updateStartBtnText();
+        if (photos.length > 0 && resultSection.style.display === 'flex') {
+          resultSection.style.display = 'none';
+          cameraBox.style.display = 'block';
+          startBtn.style.display = 'block';
+        }
+      };
+    });
 
-    function wait(ms) { return new Promise(r => setTimeout(r, ms)); }
+    document.querySelectorAll('#filterBtns .chip').forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll('#filterBtns .chip').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.filter = btn.dataset.filter;
+        applyVideoFilter();
+        if (photos.length > 0) renderResult();
+      };
+    });
 
-    async function capturePose() {
-      for (let i = 3; i >= 1; i--) {
-        countdownEl.textContent = i;
-        await wait(900);
-      }
-      countdownEl.textContent = '📸';
-      const off = document.createElement('canvas');
-      off.width = 640;
-      off.height = 480;
-      const octx = off.getContext('2d');
-      octx.filter = filterSelect.value;
-      if (facingMode === 'user') {
-        octx.translate(off.width, 0);
-        octx.scale(-1, 1);
-      }
-      octx.drawImage(video, 0, 0, off.width, off.height);
-      await wait(250);
-      countdownEl.textContent = '';
-      return off;
-    }
+    renderColorPalette();
 
-    function drawRoundedImage(img, x, y, w, h, r) {
-      ctx.save();
-      ctx.beginPath();
-      ctx.moveTo(x + r, y);
-      ctx.lineTo(x + w - r, y);
-      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
-      ctx.lineTo(x + w, y + h - r);
-      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
-      ctx.lineTo(x + r, y + h);
-      ctx.quadraticCurveTo(x, y + h, x, y + h - r);
-      ctx.lineTo(x, y + r);
-      ctx.quadraticCurveTo(x, y, x + r, y);
-      ctx.closePath();
-      ctx.clip();
-      ctx.drawImage(img, x, y, w, h);
-      ctx.restore();
-    }
+    function drawImageCover(ctx, source, dx, dy, dWidth, dHeight) {
+      const sWidth = source.videoWidth || source.width;
+      const sHeight = source.videoHeight || source.height;
+      const sRatio = sWidth / sHeight;
+      const dRatio = dWidth / dHeight;
 
-    function renderFrame() {
-      const layout = layoutSelect.value;
-      const pad = 36;
-      const gap = 18;
-      const headerH = 110;
-      const footerH = 90;
-
-      if (layout === 'strip') {
-        const pw = 520, ph = 390;
-        canvas.width = pw + pad * 2;
-        canvas.height = headerH + ph * 4 + gap * 3 + footerH;
+      let sx = 0, sy = 0, sw = sWidth, sh = sHeight;
+      if (sRatio > dRatio) {
+        sw = sHeight * dRatio;
+        sx = (sWidth - sw) / 2;
       } else {
-        const pw = 420, ph = 315;
-        canvas.width = pw * 2 + gap + pad * 2;
-        canvas.height = headerH + ph * 2 + gap + footerH;
+        sh = sWidth / dRatio;
+        sy = (sHeight - sh) / 2;
       }
-
-      // Background frame
-      ctx.fillStyle = frameColor;
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-      // Bingkai garis ganda tipis (double border)
-      ctx.save();
-      ctx.strokeStyle = textColor;
-      ctx.globalAlpha = 0.28;
-      ctx.lineWidth = 2;
-      ctx.strokeRect(14, 14, canvas.width - 28, canvas.height - 28);
-      ctx.lineWidth = 1;
-      ctx.strokeRect(20, 20, canvas.width - 40, canvas.height - 40);
-      ctx.restore();
-
-      // Foto dengan sudut rounded
-      if (layout === 'strip') {
-        const pw = 520, ph = 390;
-        photos.forEach((p, idx) => {
-          drawRoundedImage(p, pad, headerH + idx * (ph + gap), pw, ph, 14);
-        });
-      } else {
-        const pw = 420, ph = 315;
-        photos.forEach((p, idx) => {
-          const col = idx % 2;
-          const row = Math.floor(idx / 2);
-          drawRoundedImage(p, pad + col * (pw + gap), headerH + row * (ph + gap), pw, ph, 14);
-        });
-      }
-
-      // Header teks pengantin
-      ctx.fillStyle = textColor;
-      ctx.textAlign = 'center';
-      ctx.font = '500 14px Poppins, sans-serif';
-      ctx.fillText('— THE WEDDING OF —', canvas.width / 2, 48);
-      ctx.font = '600 34px "Playfair Display", serif';
-      ctx.fillText('Rahma & Husain', canvas.width / 2, 86);
-
-      // Footer tanggal
-      ctx.font = '500 17px Poppins, sans-serif';
-      ctx.fillText('26 Desember 2026', canvas.width / 2, canvas.height - 46);
-
-      // Watermark kecil @upivite
-      ctx.save();
-      ctx.globalAlpha = 0.5;
-      ctx.font = '400 12px Poppins, sans-serif';
-      ctx.fillText('@upivite', canvas.width / 2, canvas.height - 26);
-      ctx.restore();
+      ctx.drawImage(source, sx, sy, sw, sh, dx, dy, dWidth, dHeight);
     }
+
+    function capturePhoto() {
+      const temp = document.createElement('canvas');
+      temp.width = video.videoWidth;
+      temp.height = video.videoHeight;
+      const tCtx = temp.getContext('2d');
+      tCtx.translate(temp.width, 0);
+      tCtx.scale(-1, 1);
+      tCtx.drawImage(video, 0, 0, temp.width, temp.height);
+      return temp;
+    }
+
+    function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
 
     startBtn.onclick = async () => {
-      startBtn.disabled = true;
-      resultArea.style.display = 'none';
+      const total = state.layout === 'strip' ? 3 : 4;
       photos = [];
-      for (let i = 0; i < 4; i++) {
-        const shot = await capturePose();
-        photos.push(shot);
-        await wait(500);
+      startBtn.disabled = true;
+
+      for (let i = 0; i < total; i++) {
+        countdownEl.style.display = 'flex';
+        for (let c = 3; c > 0; c--) {
+          countdownEl.textContent = c;
+          await sleep(750);
+        }
+        countdownEl.style.display = 'none';
+        photos.push(capturePhoto());
+        await sleep(300);
       }
-      renderFrame();
-      resultArea.style.display = 'flex';
+
       startBtn.disabled = false;
-      resultArea.scrollIntoView({ behavior: 'smooth' });
+      cameraBox.style.display = 'none';
+      startBtn.style.display = 'none';
+      resultSection.style.display = 'flex';
+      renderResult();
     };
 
-    downloadBtn.onclick = () => {
+    function drawFilteredPhoto(ctx, photo, x, y, w, h) {
+      ctx.save();
+      ctx.filter = FILTERS[state.filter].css;
+      drawImageCover(ctx, photo, x, y, w, h);
+      ctx.filter = 'none';
+      if (FILTERS[state.filter].tint) {
+        ctx.fillStyle = 'rgba(255, 130, 145, 0.12)';
+        ctx.fillRect(x, y, w, h);
+      }
+      ctx.restore();
+    }
+
+    function renderResult() {
+      const ctx = outputCanvas.getContext('2d');
+      const isStrip = state.layout === 'strip';
+
+      const W = isStrip ? 600 : 1200;
+      const H = 1800;
+      outputCanvas.width = W;
+      outputCanvas.height = H;
+
+      const slots = isStrip
+        ? [
+            { x: 75, y: 212, w: 450, h: 422 },
+            { x: 75, y: 660, w: 450, h: 422 },
+            { x: 75, y: 1108, w: 450, h: 422 }
+          ]
+        : [
+            { x: 90,  y: 72,  w: 492, h: 615 },
+            { x: 618, y: 72,  w: 492, h: 615 },
+            { x: 90,  y: 716, w: 492, h: 615 },
+            { x: 618, y: 716, w: 492, h: 615 }
+          ];
+
+      if (state.style === 'minimal') {
+        const theme = MINIMAL_COLORS[state.colorIdx];
+        ctx.fillStyle = theme.color;
+        ctx.fillRect(0, 0, W, H);
+
+        slots.forEach((s, i) => {
+          if (photos[i]) drawFilteredPhoto(ctx, photos[i], s.x, s.y, s.w, s.h);
+        });
+
+        ctx.fillStyle = theme.text;
+        ctx.textAlign = 'center';
+        if (isStrip) {
+          ctx.font = 'italic 24px "Playfair Display", serif';
+          ctx.fillText('The Wedding of', W / 2, 85);
+          ctx.font = '600 44px "Playfair Display", serif';
+          ctx.fillText('Rahmah & Husain', W / 2, 138);
+          ctx.font = '500 20px Poppins, sans-serif';
+          ctx.fillText('26 Desember 2026', W / 2, 1650);
+          ctx.font = '400 16px Poppins, sans-serif';
+          ctx.fillText('@upivite', W / 2, 1685);
+        } else {
+          ctx.font = 'italic 36px "Playfair Display", serif';
+          ctx.fillText('The Wedding of', W / 2, 1450);
+          ctx.font = '600 72px "Playfair Display", serif';
+          ctx.fillText('Rahmah & Husain', W / 2, 1540);
+          ctx.font = '500 28px Poppins, sans-serif';
+          ctx.fillText('26 Desember 2026  •  @upivite', W / 2, 1615);
+        }
+      } else {
+        const chosen = CUSTOM_FRAMES[state.layout][state.colorIdx];
+        ctx.fillStyle = chosen.color;
+        ctx.fillRect(0, 0, W, H);
+
+        slots.forEach((s, i) => {
+          if (photos[i]) drawFilteredPhoto(ctx, photos[i], s.x, s.y, s.w, s.h);
+        });
+
+        const frameImg = new Image();
+        frameImg.crossOrigin = 'anonymous';
+        frameImg.onload = () => {
+          ctx.drawImage(frameImg, 0, 0, W, H);
+        };
+        frameImg.src = chosen.file + '?v=' + Date.now();
+      }
+    }
+
+    document.getElementById('downloadBtn').onclick = () => {
       const link = document.createElement('a');
-      link.download = 'photobooth-rahma-husain.png';
-      link.href = canvas.toDataURL('image/png');
+      link.download = `photobooth-rahmah-husain-${Date.now()}.png`;
+      link.href = outputCanvas.toDataURL('image/png');
       link.click();
     };
 
-    retakeBtn.onclick = () => {
-      resultArea.style.display = 'none';
-      photos = [];
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+    document.getElementById('retakeBtn').onclick = () => {
+      resultSection.style.display = 'none';
+      cameraBox.style.display = 'block';
+      startBtn.style.display = 'block';
     };
-
-    startCamera();
   </script>
 </body>
 </html>
